@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMI Dashboard - Smart Home Intelligence</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/dashboard-extended.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../public/index.html" class="nav-brand">
+                <div class="brand-logo">
+                    <div class="logo-circle">
+                        <i class="fas fa-home"></i>
+                    </div>
+                </div>
+                <span>HOMI</span>
+            </a>
+            
+            <div class="nav-actions">
+                <button class="btn-outline" onclick="window.location.href='../public/index.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </button>
+                <div class="user-menu">
+                    <button class="btn-primary" id="userMenuBtn">
+                        <i class="fas fa-user"></i>
+                        <span>User</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header glass-card">
+                <div class="header-main">
+                    <div class="header-text">
+                        <h1 class="dashboard-title">
+                            <span class="title-part">Smart Home</span>
+                            <span class="title-highlight">Dashboard</span>
+                        </h1>
+                        <p class="dashboard-subtitle">Welcome back! Monitor and control your smart home ecosystem.</p>
+                    </div>
+                </div>
+                
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon temperature">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="currentTemp">24°C</span>
+                            <span class="stat-label">Temperature</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon security">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number status-success">Secure</span>
+                            <span class="stat-label">Security</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon energy">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="energyUsage">2.5kW</span>
+                            <span class="stat-label">Energy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="dashboard-tabs glass-card">
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="overview">
+                        <i class="fas fa-home"></i>
+                        <span>Overview</span>
+                    </button>
+                    <button class="tab-btn" data-tab="rooms">
+                        <i class="fas fa-door-open"></i>
+                        <span>Rooms</span>
+                    </button>
+                    <button class="tab-btn" data-tab="energy">
+                        <i class="fas fa-bolt"></i>
+                        <span>Energy</span>
+                    </button>
+                    <button class="tab-btn" data-tab="security">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security</span>
+                    </button>
+                    <button class="tab-btn" data-tab="voice">
+                        <i class="fas fa-microphone"></i>
+                        <span>Voice</span>
+                    </button>
+                    <button class="tab-btn" data-tab="environment">
+                        <i class="fas fa-leaf"></i>
+                        <span>Environment</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Overview Tab -->
+                <div id="overview" class="tab-pane active">
+                    <div class="overview-grid">
+                        <!-- Welcome Section -->
+                        <div class="welcome-section glass-card">
+                            <div class="welcome-content">
+                                <div class="welcome-text">
+                                    <h2>Good Evening, Alex!</h2>
+                                    <p>Your smart home is running smoothly. Here's today's overview.</p>
+                                </div>
+                                <div class="weather-widget">
+                                    <div class="weather-info">
+                                        <i class="fas fa-sun weather-icon"></i>
+                                        <div>
+                                            <span class="temp">24°C</span>
+                                            <span class="condition">Sunny</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="quick-stats">
+                            <div class="stat-item glass-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-thermometer-half"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3>24°C</h3>
+                                    <p>Temperature</p>
+                                    <span class="trend up">+2°C</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-item glass-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3>68%</h3>
+                                    <p>Humidity</p>
+                                    <span class="trend down">-3%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-item glass-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3>2.4kW</h3>
+                                    <p>Energy Usage</p>
+                                    <span class="trend neutral">0%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-item glass-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3>Secure</h3>
+                                    <p>Security Status</p>
+                                    <span class="trend up">All Good</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Device Status Grid -->
+                        <div class="device-overview glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-microchip"></i> Device Status</h3>
+                                <button class="btn-sm btn-primary">View All</button>
+                            </div>
+                            <div class="device-status-grid">
+                                <div class="device-category">
+                                    <div class="category-icon">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <div class="category-info">
+                                        <h4>Lighting</h4>
+                                        <p>12 devices</p>
+                                        <div class="status-indicator active">8 active</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="device-category">
+                                    <div class="category-icon">
+                                        <i class="fas fa-snowflake"></i>
+                                    </div>
+                                    <div class="category-info">
+                                        <h4>Climate</h4>
+                                        <p>6 devices</p>
+                                        <div class="status-indicator active">3 active</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="device-category">
+                                    <div class="category-icon">
+                                        <i class="fas fa-camera"></i>
+                                    </div>
+                                    <div class="category-info">
+                                        <h4>Security</h4>
+                                        <p>8 devices</p>
+                                        <div class="status-indicator active">8 active</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="device-category">
+                                    <div class="category-icon">
+                                        <i class="fas fa-speaker"></i>
+                                    </div>
+                                    <div class="category-info">
+                                        <h4>Entertainment</h4>
+                                        <p>5 devices</p>
+                                        <div class="status-indicator">2 active</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="device-category">
+                                    <div class="category-icon">
+                                        <i class="fas fa-plug"></i>
+                                    </div>
+                                    <div class="category-info">
+                                        <h4>Appliances</h4>
+                                        <p>10 devices</p>
+                                        <div class="status-indicator active">6 active</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="device-category">
+                                    <div class="category-icon">
+                                        <i class="fas fa-seedling"></i>
+                                    </div>
+                                    <div class="category-info">
+                                        <h4>Garden</h4>
+                                        <p>4 devices</p>
+                                        <div class="status-indicator">1 active</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="recent-activity glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                                <button class="btn-sm btn-outline">View All</button>
+                            </div>
+                            <div class="activity-timeline">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>Living room lights turned on</p>
+                                        <span class="time">2 minutes ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-thermometer-half"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>Thermostat adjusted to 24°C</p>
+                                        <span class="time">5 minutes ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>Front door locked</p>
+                                        <span class="time">15 minutes ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-camera"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>Motion detected in garden</p>
+                                        <span class="time">1 hour ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Energy Chart -->
+                        <div class="energy-chart-widget glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-chart-area"></i> Energy Consumption</h3>
+                                <div class="chart-controls">
+                                    <button class="btn-sm btn-outline active">Today</button>
+                                    <button class="btn-sm btn-outline">Week</button>
+                                    <button class="btn-sm btn-outline">Month</button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="energyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Monitor Tab -->
+                <div id="rooms" class="tab-pane">
+                    <div class="rooms-grid">
+                        <div class="room-card glass-card" data-room="living-room">
+                            <div class="room-header">
+                                <div class="room-icon">
+                                    <i class="fas fa-couch"></i>
+                                </div>
+                                <div class="room-info">
+                                    <h3>Living Room</h3>
+                                    <p class="room-status occupied">Occupied</p>
+                                </div>
+                                <div class="room-temp">24°C</div>
+                            </div>
+                            
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="label">Humidity</span>
+                                    <span class="value">68%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Devices</span>
+                                    <span class="value">8/12</span>
+                                </div>
+                            </div>
+                            
+                            <div class="room-controls">
+                                <button class="control-btn active">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Lights</span>
+                                </button>
+                                <button class="control-btn">
+                                    <i class="fas fa-snowflake"></i>
+                                    <span>AC</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Security</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card glass-card" data-room="kitchen">
+                            <div class="room-header">
+                                <div class="room-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <div class="room-info">
+                                    <h3>Kitchen</h3>
+                                    <p class="room-status vacant">Vacant</p>
+                                </div>
+                                <div class="room-temp">22°C</div>
+                            </div>
+                            
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="label">Humidity</span>
+                                    <span class="value">72%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Devices</span>
+                                    <span class="value">5/8</span>
+                                </div>
+                            </div>
+                            
+                            <div class="room-controls">
+                                <button class="control-btn">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Lights</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-fire"></i>
+                                    <span>Stove</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Security</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card glass-card" data-room="bedroom">
+                            <div class="room-header">
+                                <div class="room-icon">
+                                    <i class="fas fa-bed"></i>
+                                </div>
+                                <div class="room-info">
+                                    <h3>Bedroom</h3>
+                                    <p class="room-status occupied">Occupied</p>
+                                </div>
+                                <div class="room-temp">23°C</div>
+                            </div>
+                            
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="label">Humidity</span>
+                                    <span class="value">65%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Devices</span>
+                                    <span class="value">4/6</span>
+                                </div>
+                            </div>
+                            
+                            <div class="room-controls">
+                                <button class="control-btn active">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Lights</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-snowflake"></i>
+                                    <span>AC</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Security</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card glass-card" data-room="bathroom">
+                            <div class="room-header">
+                                <div class="room-icon">
+                                    <i class="fas fa-bath"></i>
+                                </div>
+                                <div class="room-info">
+                                    <h3>Bathroom</h3>
+                                    <p class="room-status vacant">Vacant</p>
+                                </div>
+                                <div class="room-temp">25°C</div>
+                            </div>
+                            
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="label">Humidity</span>
+                                    <span class="value">85%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Devices</span>
+                                    <span class="value">3/4</span>
+                                </div>
+                            </div>
+                            
+                            <div class="room-controls">
+                                <button class="control-btn">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Lights</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-fan"></i>
+                                    <span>Exhaust</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Security</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card glass-card" data-room="study">
+                            <div class="room-header">
+                                <div class="room-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="room-info">
+                                    <h3>Study</h3>
+                                    <p class="room-status vacant">Vacant</p>
+                                </div>
+                                <div class="room-temp">23°C</div>
+                            </div>
+                            
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="label">Humidity</span>
+                                    <span class="value">60%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Devices</span>
+                                    <span class="value">2/5</span>
+                                </div>
+                            </div>
+                            
+                            <div class="room-controls">
+                                <button class="control-btn">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Lights</span>
+                                </button>
+                                <button class="control-btn">
+                                    <i class="fas fa-desktop"></i>
+                                    <span>PC</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Security</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card glass-card" data-room="garden">
+                            <div class="room-header">
+                                <div class="room-icon">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <div class="room-info">
+                                    <h3>Garden</h3>
+                                    <p class="room-status vacant">Vacant</p>
+                                </div>
+                                <div class="room-temp">26°C</div>
+                            </div>
+                            
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="label">Humidity</span>
+                                    <span class="value">45%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Devices</span>
+                                    <span class="value">1/4</span>
+                                </div>
+                            </div>
+                            
+                            <div class="room-controls">
+                                <button class="control-btn">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Lights</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-tint"></i>
+                                    <span>Sprinkler</span>
+                                </button>
+                                <button class="control-btn active">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Camera</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Energy Management Tab -->
+                <div id="energy" class="tab-pane">
+                    <div class="energy-grid">
+                        <!-- Energy Overview -->
+                        <div class="energy-overview glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-bolt"></i> Energy Overview</h3>
+                                <div class="energy-status">
+                                    <span class="status-dot green"></span>
+                                    <span>Optimal Usage</span>
+                                </div>
+                            </div>
+                            
+                            <div class="energy-stats">
+                                <div class="energy-stat">
+                                    <h4>Current Usage</h4>
+                                    <div class="stat-value">2.4 kW</div>
+                                    <div class="stat-change positive">-12% from yesterday</div>
+                                </div>
+                                
+                                <div class="energy-stat">
+                                    <h4>Monthly Cost</h4>
+                                    <div class="stat-value">₹4,250</div>
+                                    <div class="stat-change positive">-8% from last month</div>
+                                </div>
+                                
+                                <div class="energy-stat">
+                                    <h4>Savings</h4>
+                                    <div class="stat-value">₹680</div>
+                                    <div class="stat-change positive">+15% this month</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Usage Charts -->
+                        <div class="usage-charts">
+                            <div class="chart-card glass-card">
+                                <div class="panel-header">
+                                    <h3><i class="fas fa-chart-line"></i> Daily Consumption</h3>
+                                    <select class="chart-selector">
+                                        <option>Today</option>
+                                        <option>Yesterday</option>
+                                        <option>This Week</option>
+                                    </select>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="dailyConsumptionChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-card glass-card">
+                                <div class="panel-header">
+                                    <h3><i class="fas fa-chart-pie"></i> Device Breakdown</h3>
+                                    <button class="btn-sm btn-outline">Details</button>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="deviceBreakdownChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-card glass-card">
+                                <div class="panel-header">
+                                    <h3><i class="fas fa-chart-bar"></i> Monthly Comparison</h3>
+                                    <select class="chart-selector">
+                                        <option>Last 6 Months</option>
+                                        <option>Last Year</option>
+                                    </select>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="monthlyComparisonChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Smart Scheduling -->
+                        <div class="smart-scheduling glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-clock"></i> Smart Scheduling</h3>
+                                <button class="btn-sm btn-primary">Add Schedule</button>
+                            </div>
+                            
+                            <div class="schedule-list">
+                                <div class="schedule-item">
+                                    <div class="schedule-device">
+                                        <i class="fas fa-lightbulb"></i>
+                                        <span>Living Room Lights</span>
+                                    </div>
+                                    <div class="schedule-time">6:00 PM - 11:00 PM</div>
+                                    <div class="schedule-status active">Active</div>
+                                    <button class="schedule-toggle">
+                                        <i class="fas fa-toggle-on"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="schedule-item">
+                                    <div class="schedule-device">
+                                        <i class="fas fa-snowflake"></i>
+                                        <span>AC - Bedroom</span>
+                                    </div>
+                                    <div class="schedule-time">10:00 PM - 6:00 AM</div>
+                                    <div class="schedule-status active">Active</div>
+                                    <button class="schedule-toggle">
+                                        <i class="fas fa-toggle-on"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="schedule-item">
+                                    <div class="schedule-device">
+                                        <i class="fas fa-tint"></i>
+                                        <span>Garden Sprinkler</span>
+                                    </div>
+                                    <div class="schedule-time">6:00 AM - 6:30 AM</div>
+                                    <div class="schedule-status">Scheduled</div>
+                                    <button class="schedule-toggle">
+                                        <i class="fas fa-toggle-off"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Analysis -->
+                        <div class="cost-analysis glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-calculator"></i> Cost Analysis</h3>
+                                <div class="analysis-period">
+                                    <button class="btn-sm btn-outline active">This Month</button>
+                                    <button class="btn-sm btn-outline">Last Month</button>
+                                </div>
+                            </div>
+                            
+                            <div class="cost-breakdown">
+                                <div class="cost-item">
+                                    <div class="cost-category">
+                                        <i class="fas fa-lightbulb"></i>
+                                        <span>Lighting</span>
+                                    </div>
+                                    <div class="cost-amount">₹850</div>
+                                    <div class="cost-percentage">20%</div>
+                                </div>
+                                
+                                <div class="cost-item">
+                                    <div class="cost-category">
+                                        <i class="fas fa-snowflake"></i>
+                                        <span>Climate Control</span>
+                                    </div>
+                                    <div class="cost-amount">₹1,700</div>
+                                    <div class="cost-percentage">40%</div>
+                                </div>
+                                
+                                <div class="cost-item">
+                                    <div class="cost-category">
+                                        <i class="fas fa-plug"></i>
+                                        <span>Appliances</span>
+                                    </div>
+                                    <div class="cost-amount">₹1,275</div>
+                                    <div class="cost-percentage">30%</div>
+                                </div>
+                                
+                                <div class="cost-item">
+                                    <div class="cost-category">
+                                        <i class="fas fa-speaker"></i>
+                                        <span>Entertainment</span>
+                                    </div>
+                                    <div class="cost-amount">₹425</div>
+                                    <div class="cost-percentage">10%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="optimization-suggestions">
+                                <h4>Optimization Suggestions</h4>
+                                <div class="suggestion">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Switch to LED bulbs in kitchen to save ₹200/month</span>
+                                </div>
+                                <div class="suggestion">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Schedule AC to turn off 1 hour before wake time</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Panel Tab -->
+                <div id="security" class="tab-pane">
+                    <div class="security-grid">
+                        <!-- Security Status -->
+                        <div class="security-status glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-shield-alt"></i> Security Status</h3>
+                                <div class="arm-toggle">
+                                    <button class="btn-primary security-arm active">
+                                        <i class="fas fa-shield-alt"></i>
+                                        Armed
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="status-overview">
+                                <div class="status-item">
+                                    <div class="status-icon success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="status-info">
+                                        <h4>All Systems Operational</h4>
+                                        <p>Last updated: 2 minutes ago</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="security-metrics">
+                                    <div class="metric">
+                                        <span class="metric-value">8</span>
+                                        <span class="metric-label">Active Cameras</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value">12</span>
+                                        <span class="metric-label">Door Sensors</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value">6</span>
+                                        <span class="metric-label">Motion Detectors</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Camera Grid -->
+                        <div class="camera-grid">
+                            <div class="camera-feed glass-card">
+                                <div class="camera-header">
+                                    <h4><i class="fas fa-camera"></i> Front Door</h4>
+                                    <div class="camera-status">
+                                        <span class="status-dot green"></span>
+                                        <span>Live</span>
+                                    </div>
+                                </div>
+                                <div class="camera-view">
+                                    <div class="camera-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Camera Feed</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="camera-feed glass-card">
+                                <div class="camera-header">
+                                    <h4><i class="fas fa-camera"></i> Back Garden</h4>
+                                    <div class="camera-status">
+                                        <span class="status-dot green"></span>
+                                        <span>Live</span>
+                                    </div>
+                                </div>
+                                <div class="camera-view">
+                                    <div class="camera-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Camera Feed</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="camera-feed glass-card">
+                                <div class="camera-header">
+                                    <h4><i class="fas fa-camera"></i> Living Room</h4>
+                                    <div class="camera-status">
+                                        <span class="status-dot green"></span>
+                                        <span>Live</span>
+                                    </div>
+                                </div>
+                                <div class="camera-view">
+                                    <div class="camera-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Camera Feed</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="camera-feed glass-card">
+                                <div class="camera-header">
+                                    <h4><i class="fas fa-camera"></i> Kitchen</h4>
+                                    <div class="camera-status">
+                                        <span class="status-dot green"></span>
+                                        <span>Live</span>
+                                    </div>
+                                </div>
+                                <div class="camera-view">
+                                    <div class="camera-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Camera Feed</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="camera-feed glass-card">
+                                <div class="camera-header">
+                                    <h4><i class="fas fa-camera"></i> Bedroom</h4>
+                                    <div class="camera-status">
+                                        <span class="status-dot yellow"></span>
+                                        <span>Offline</span>
+                                    </div>
+                                </div>
+                                <div class="camera-view">
+                                    <div class="camera-placeholder offline">
+                                        <i class="fas fa-camera-slash"></i>
+                                        <p>Camera Offline</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="camera-feed glass-card">
+                                <div class="camera-header">
+                                    <h4><i class="fas fa-camera"></i> Garage</h4>
+                                    <div class="camera-status">
+                                        <span class="status-dot green"></span>
+                                        <span>Live</span>
+                                    </div>
+                                </div>
+                                <div class="camera-view">
+                                    <div class="camera-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Camera Feed</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sensor Status -->
+                        <div class="sensor-status glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-satellite-dish"></i> Sensor Status</h3>
+                                <button class="btn-sm btn-outline">Test All</button>
+                            </div>
+                            
+                            <div class="sensor-grid">
+                                <div class="sensor-item">
+                                    <div class="sensor-icon">
+                                        <i class="fas fa-door-open"></i>
+                                    </div>
+                                    <div class="sensor-info">
+                                        <h4>Door Sensors</h4>
+                                        <p>12 sensors</p>
+                                        <span class="sensor-status-badge success">All Secure</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="sensor-item">
+                                    <div class="sensor-icon">
+                                        <i class="fas fa-running"></i>
+                                    </div>
+                                    <div class="sensor-info">
+                                        <h4>Motion Detectors</h4>
+                                        <p>6 sensors</p>
+                                        <span class="sensor-status-badge success">Active</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="sensor-item">
+                                    <div class="sensor-icon">
+                                        <i class="fas fa-fire"></i>
+                                    </div>
+                                    <div class="sensor-info">
+                                        <h4>Smoke Alarms</h4>
+                                        <p>8 sensors</p>
+                                        <span class="sensor-status-badge success">Normal</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="sensor-item">
+                                    <div class="sensor-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="sensor-info">
+                                        <h4>Glass Break</h4>
+                                        <p>4 sensors</p>
+                                        <span class="sensor-status-badge warning">1 Offline</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alert History -->
+                        <div class="alert-history glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-history"></i> Alert History</h3>
+                                <button class="btn-sm btn-outline">View All</button>
+                            </div>
+                            
+                            <div class="alert-timeline">
+                                <div class="alert-item">
+                                    <div class="alert-icon success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="alert-details">
+                                        <h4>System Armed</h4>
+                                        <p>Security system activated</p>
+                                        <span class="alert-time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="alert-item">
+                                    <div class="alert-icon warning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="alert-details">
+                                        <h4>Motion Detected</h4>
+                                        <p>Garden camera detected movement</p>
+                                        <span class="alert-time">3 hours ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="alert-item">
+                                    <div class="alert-icon info">
+                                        <i class="fas fa-info"></i>
+                                    </div>
+                                    <div class="alert-details">
+                                        <h4>Door Opened</h4>
+                                        <p>Front door opened with authorized key</p>
+                                        <span class="alert-time">5 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Emergency Controls -->
+                        <div class="emergency-controls glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-exclamation-circle"></i> Emergency Controls</h3>
+                                <div class="emergency-status">
+                                    <span class="status-dot green"></span>
+                                    <span>All Clear</span>
+                                </div>
+                            </div>
+                            
+                            <div class="emergency-buttons">
+                                <button class="emergency-btn panic">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Panic Button</span>
+                                </button>
+                                
+                                <button class="emergency-btn fire">
+                                    <i class="fas fa-fire"></i>
+                                    <span>Fire Emergency</span>
+                                </button>
+                                
+                                <button class="emergency-btn medical">
+                                    <i class="fas fa-heartbeat"></i>
+                                    <span>Medical Emergency</span>
+                                </button>
+                            </div>
+                            
+                            <div class="emergency-contacts">
+                                <h4>Emergency Contacts</h4>
+                                <div class="contact-list">
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>Police: 100</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-fire"></i>
+                                        <span>Fire: 101</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-heartbeat"></i>
+                                        <span>Medical: 108</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Control Tab -->
+                <div id="voice" class="tab-pane">
+                    <div class="voice-grid">
+                        <!-- Voice Assistant -->
+                        <div class="voice-assistant glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-microphone"></i> Voice Assistant</h3>
+                                <div class="voice-status">
+                                    <span class="status-dot green"></span>
+                                    <span>Ready</span>
+                                </div>
+                            </div>
+                            
+                            <div class="voice-interface">
+                                <div class="voice-avatar">
+                                    <div class="avatar-circle">
+                                        <i class="fas fa-microphone"></i>
+                                    </div>
+                                    <div class="voice-waves">
+                                        <div class="wave"></div>
+                                        <div class="wave"></div>
+                                        <div class="wave"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="voice-controls">
+                                    <button class="voice-btn" id="startListening">
+                                        <i class="fas fa-microphone"></i>
+                                        <span>Start Listening</span>
+                                    </button>
+                                    <p class="voice-instruction">Press and hold to speak</p>
+                                </div>
+                                
+                                <div class="voice-feedback">
+                                    <p id="voiceText">Say "Hey Homi" to activate voice control</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Family Profiles -->
+                        <div class="family-profiles glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-users"></i> Family Profiles</h3>
+                                <button class="btn-sm btn-primary">Add Profile</button>
+                            </div>
+                            
+                            <div class="profile-list">
+                                <div class="profile-item">
+                                    <div class="profile-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Dvij</h4>
+                                        <p>Primary User</p>
+                                        <div class="recognition-accuracy">
+                                            <span>Recognition: 98%</span>
+                                            <div class="accuracy-bar">
+                                                <div class="accuracy-fill" style="width: 98%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="profile-status active">Active</div>
+                                </div>
+                                
+                                <div class="profile-item">
+                                    <div class="profile-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Aditi</h4>
+                                        <p>Family Member</p>
+                                        <div class="recognition-accuracy">
+                                            <span>Recognition: 91%</span>
+                                            <div class="accuracy-bar">
+                                                <div class="accuracy-fill" style="width: 95%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="profile-status active">Active</div>
+                                </div>
+                                
+                                <div class="profile-item">
+                                    <div class="profile-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Bristi</h4>
+                                        <p>Family Member</p>
+                                        <div class="recognition-accuracy">
+                                            <span>Recognition: 89%</span>
+                                            <div class="accuracy-bar">
+                                                <div class="accuracy-fill" style="width: 95%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="profile-status active">Active</div>
+                                </div>
+
+                                <div class="profile-item">
+                                    <div class="profile-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Kunj</h4>
+                                        <p>Family Member</p>
+                                        <div class="recognition-accuracy">
+                                            <span>Recognition: 93%</span>
+                                            <div class="accuracy-bar">
+                                                <div class="accuracy-fill" style="width: 95%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="profile-status active">Active</div>
+                                </div>
+
+                                <div class="profile-item">
+                                    <div class="profile-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Prachi</h4>
+                                        <p>Family Member</p>
+                                        <div class="recognition-accuracy">
+                                            <span>Recognition: 96%</span>
+                                            <div class="accuracy-bar">
+                                                <div class="accuracy-fill" style="width: 95%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="profile-status active">Active</div>
+                                </div>
+
+                                <div class="profile-item">
+                                    <div class="profile-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Soniya</h4>
+                                        <p>Family Member</p>
+                                        <div class="recognition-accuracy">
+                                            <span>Recognition: 91%</span>
+                                            <div class="accuracy-bar">
+                                                <div class="accuracy-fill" style="width: 95%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="profile-status active">Active</div>
+                                </div>
+                                
+                                <div class="profile-item">
+                                    <div class="profile-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Soniya</h4>
+                                        <p>Family Member</p>
+                                        <div class="recognition-accuracy">
+                                            <span>Recognition: 95%</span>
+                                            <div class="accuracy-bar">
+                                                <div class="accuracy-fill" style="width: 95%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="profile-status active">Active</div>
+                                </div>
+
+                                <div class="profile-item">
+                                    <div class="profile-avatar">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Guest Profile</h4>
+                                        <p>Temporary Access</p>
+                                        <div class="recognition-accuracy">
+                                            <span>Recognition: N/A</span>
+                                            <div class="accuracy-bar">
+                                                <div class="accuracy-fill" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="profile-status">Inactive</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Voice Commands -->
+                        <div class="voice-commands glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-list"></i> Voice Commands</h3>
+                                <button class="btn-sm btn-outline">Customize</button>
+                            </div>
+                            
+                            <div class="command-categories">
+                                <div class="command-category">
+                                    <h4><i class="fas fa-lightbulb"></i> Lighting</h4>
+                                    <div class="command-list">
+                                        <div class="command-item">
+                                            <span class="command-text">"Turn on living room lights"</span>
+                                            <span class="command-status">Available</span>
+                                        </div>
+                                        <div class="command-item">
+                                            <span class="command-text">"Dim bedroom lights to 50%"</span>
+                                            <span class="command-status">Available</span>
+                                        </div>
+                                        <div class="command-item">
+                                            <span class="command-text">"Turn off all lights"</span>
+                                            <span class="command-status">Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="command-category">
+                                    <h4><i class="fas fa-thermometer-half"></i> Climate</h4>
+                                    <div class="command-list">
+                                        <div class="command-item">
+                                            <span class="command-text">"Set temperature to 24 degrees"</span>
+                                            <span class="command-status">Available</span>
+                                        </div>
+                                        <div class="command-item">
+                                            <span class="command-text">"Turn on air conditioning"</span>
+                                            <span class="command-status">Available</span>
+                                        </div>
+                                        <div class="command-item">
+                                            <span class="command-text">"Turn off heating"</span>
+                                            <span class="command-status">Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="command-category">
+                                    <h4><i class="fas fa-shield-alt"></i> Security</h4>
+                                    <div class="command-list">
+                                        <div class="command-item">
+                                            <span class="command-text">"Arm security system"</span>
+                                            <span class="command-status">Available</span>
+                                        </div>
+                                        <div class="command-item">
+                                            <span class="command-text">"Show front door camera"</span>
+                                            <span class="command-status">Available</span>
+                                        </div>
+                                        <div class="command-item">
+                                            <span class="command-text">"Lock all doors"</span>
+                                            <span class="command-status">Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Command History -->
+                        <div class="command-history glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-history"></i> Command History</h3>
+                                <button class="btn-sm btn-outline">Clear History</button>
+                            </div>
+                            
+                            <div class="history-list">
+                                <div class="history-item">
+                                    <div class="history-icon success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="history-details">
+                                        <span class="command">"Turn on living room lights"</span>
+                                        <span class="user">by Alex</span>
+                                        <span class="time">2 minutes ago</span>
+                                    </div>
+                                    <div class="execution-status success">Executed</div>
+                                </div>
+                                
+                                <div class="history-item">
+                                    <div class="history-icon success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="history-details">
+                                        <span class="command">"Set temperature to 24 degrees"</span>
+                                        <span class="user">by Alex</span>
+                                        <span class="time">5 minutes ago</span>
+                                    </div>
+                                    <div class="execution-status success">Executed</div>
+                                </div>
+                                
+                                <div class="history-item">
+                                    <div class="history-icon error">
+                                        <i class="fas fa-times"></i>
+                                    </div>
+                                    <div class="history-details">
+                                        <span class="command">"Play music in kitchen"</span>
+                                        <span class="user">by Sarah</span>
+                                        <span class="time">15 minutes ago</span>
+                                    </div>
+                                    <div class="execution-status error">Failed</div>
+                                </div>
+                                
+                                <div class="history-item">
+                                    <div class="history-icon success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="history-details">
+                                        <span class="command">"Lock front door"</span>
+                                        <span class="user">by Alex</span>
+                                        <span class="time">1 hour ago</span>
+                                    </div>
+                                    <div class="execution-status success">Executed</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Voice Settings -->
+                        <div class="voice-settings glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-cog"></i> Voice Settings</h3>
+                                <button class="btn-sm btn-primary">Save Changes</button>
+                            </div>
+                            
+                            <div class="settings-form">
+                                <div class="setting-group">
+                                    <label>Wake Word Sensitivity</label>
+                                    <div class="slider-container">
+                                        <input type="range" min="1" max="10" value="7" class="setting-slider">
+                                        <span class="slider-value">7</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <label>Language</label>
+                                    <select class="setting-select">
+                                        <option selected>English (US)</option>
+                                        <option>English (UK)</option>
+                                        <option>Hindi</option>
+                                        <option>French</option>
+                                        <option>Spanish</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <label>Response Voice</label>
+                                    <select class="setting-select">
+                                        <option selected>Female - Natural</option>
+                                        <option>Male - Professional</option>
+                                        <option>Female - Friendly</option>
+                                        <option>Male - Casual</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <label>Confirmation Prompts</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="confirmationToggle" checked>
+                                        <label for="confirmationToggle" class="switch-label"></label>
+                                    </div>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <label>Privacy Mode</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="privacyToggle">
+                                        <label for="privacyToggle" class="switch-label"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Environmental Monitor Tab -->
+                <div id="environment" class="tab-pane">
+                    <div class="environment-grid">
+                        <!-- Air Quality Index -->
+                        <div class="air-quality glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-wind"></i> Air Quality Index</h3>
+                                <div class="aqi-status good">
+                                    <span class="status-dot green"></span>
+                                    <span>Good</span>
+                                </div>
+                            </div>
+                            
+                            <div class="aqi-display">
+                                <div class="aqi-value">42</div>
+                                <div class="aqi-scale">
+                                    <div class="scale-bar">
+                                        <div class="scale-fill good" style="width: 42%"></div>
+                                    </div>
+                                    <div class="scale-labels">
+                                        <span>0</span>
+                                        <span>50</span>
+                                        <span>100</span>
+                                        <span>150</span>
+                                        <span>200+</span>
+                                    </div>
+                                </div>
+                                <p class="aqi-description">Air quality is considered satisfactory, and air pollution poses little or no risk.</p>
+                            </div>
+                        </div>
+
+                        <!-- Climate Control -->
+                        <div class="climate-control glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-thermometer-half"></i> Climate Control</h3>
+                                <button class="btn-sm btn-primary">Auto Mode</button>
+                            </div>
+                            
+                            <div class="climate-controls">
+                                <div class="control-group">
+                                    <label>Temperature</label>
+                                    <div class="temperature-control">
+                                        <button class="temp-btn decrease">-</button>
+                                        <span class="temp-display">24°C</span>
+                                        <button class="temp-btn increase">+</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="control-group">
+                                    <label>Humidity Target</label>
+                                    <div class="humidity-control">
+                                        <input type="range" min="30" max="80" value="68" class="humidity-slider">
+                                        <span class="humidity-value">68%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="control-group">
+                                    <label>Air Circulation</label>
+                                    <div class="fan-control">
+                                        <div class="fan-speed">
+                                            <button class="speed-btn" data-speed="1">1</button>
+                                            <button class="speed-btn active" data-speed="2">2</button>
+                                            <button class="speed-btn" data-speed="3">3</button>
+                                            <button class="speed-btn" data-speed="4">4</button>
+                                        </div>
+                                        <span class="fan-status">Medium Speed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Environmental Sensors -->
+                        <div class="environmental-sensors glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-satellite-dish"></i> Environmental Sensors</h3>
+                                <button class="btn-sm btn-outline">Calibrate All</button>
+                            </div>
+                            
+                            <div class="sensor-readings">
+                                <div class="sensor-reading">
+                                    <div class="sensor-icon">
+                                        <i class="fas fa-smog"></i>
+                                    </div>
+                                    <div class="sensor-info">
+                                        <h4>CO2 Levels</h4>
+                                        <div class="reading-value good">420 ppm</div>
+                                        <div class="reading-status">Normal</div>
+                                    </div>
+                                    <div class="trend-indicator up">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="sensor-reading">
+                                    <div class="sensor-icon">
+                                        <i class="fas fa-microscope"></i>
+                                    </div>
+                                    <div class="sensor-info">
+                                        <h4>PM2.5</h4>
+                                        <div class="reading-value good">12 μg/m³</div>
+                                        <div class="reading-status">Good</div>
+                                    </div>
+                                    <div class="trend-indicator down">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="sensor-reading">
+                                    <div class="sensor-icon">
+                                        <i class="fas fa-flask"></i>
+                                    </div>
+                                    <div class="sensor-info">
+                                        <h4>VOC Levels</h4>
+                                        <div class="reading-value warning">0.8 mg/m³</div>
+                                        <div class="reading-status">Moderate</div>
+                                    </div>
+                                    <div class="trend-indicator up">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="sensor-reading">
+                                    <div class="sensor-icon">
+                                        <i class="fas fa-allergies"></i>
+                                    </div>
+                                    <div class="sensor-info">
+                                        <h4>Allergens</h4>
+                                        <div class="reading-value good">Low</div>
+                                        <div class="reading-status">Minimal</div>
+                                    </div>
+                                    <div class="trend-indicator neutral">
+                                        <i class="fas fa-minus"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Health Recommendations -->
+                        <div class="health-recommendations glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-heartbeat"></i> Health Recommendations</h3>
+                                <div class="health-score">
+                                    <span class="score-value">85</span>
+                                    <span class="score-label">/100</span>
+                                </div>
+                            </div>
+                            
+                            <div class="recommendations-list">
+                                <div class="recommendation-item priority-high">
+                                    <div class="recommendation-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="recommendation-content">
+                                        <h4>Increase Ventilation</h4>
+                                        <p>CO2 levels are slightly elevated. Consider opening windows or increasing fan speed.</p>
+                                        <button class="apply-btn">Apply Now</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="recommendation-item priority-medium">
+                                    <div class="recommendation-icon">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <div class="recommendation-content">
+                                        <h4>Humidity Adjustment</h4>
+                                        <p>Optimal humidity for comfort and health is 45-55%. Consider slight adjustment.</p>
+                                        <button class="apply-btn">Apply Now</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="recommendation-item priority-low">
+                                    <div class="recommendation-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="recommendation-content">
+                                        <h4>Air Quality Excellent</h4>
+                                        <p>Current air quality supports optimal respiratory health. Maintain current settings.</p>
+                                        <button class="apply-btn disabled">Optimal</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Historical Data -->
+                        <div class="environmental-history glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-chart-line"></i> Environmental Trends</h3>
+                                <div class="time-range">
+                                    <button class="time-btn active">24H</button>
+                                    <button class="time-btn">7D</button>
+                                    <button class="time-btn">30D</button>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <canvas id="environmentalTrendsChart"></canvas>
+                            </div>
+                            
+                            <div class="trend-summary">
+                                <div class="trend-item">
+                                    <span class="trend-label">Temperature</span>
+                                    <span class="trend-value">Stable</span>
+                                    <span class="trend-change neutral">±1°C</span>
+                                </div>
+                                
+                                <div class="trend-item">
+                                    <span class="trend-label">Humidity</span>
+                                    <span class="trend-value">Decreasing</span>
+                                    <span class="trend-change positive">-5%</span>
+                                </div>
+                                
+                                <div class="trend-item">
+                                    <span class="trend-label">Air Quality</span>
+                                    <span class="trend-value">Improving</span>
+                                    <span class="trend-change positive">+12 AQI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analytics" class="tab-pane">
+                    <div class="analytics-grid">
+                        <!-- Behavioral Learning -->
+                        <div class="behavioral-learning glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-brain"></i> Behavioral Learning</h3>
+                                <div class="learning-status">
+                                    <span class="status-dot green"></span>
+                                    <span>Learning Active</span>
+                                </div>
+                            </div>
+                            
+                            <div class="learning-insights">
+                                <div class="insight-item">
+                                    <div class="insight-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h4>Daily Routines</h4>
+                                        <p>You typically turn on living room lights at 6:30 PM and adjust temperature to 24°C at 10:00 PM.</p>
+                                        <div class="confidence-level">
+                                            <span>Confidence: 95%</span>
+                                            <div class="confidence-bar">
+                                                <div class="confidence-fill" style="width: 95%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-item">
+                                    <div class="insight-icon">
+                                        <i class="fas fa-home"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h4>Room Preferences</h4>
+                                        <p>You prefer living room temperature 2°C higher than other rooms and spend most time there between 7-11 PM.</p>
+                                        <div class="confidence-level">
+                                            <span>Confidence: 88%</span>
+                                            <div class="confidence-bar">
+                                                <div class="confidence-fill" style="width: 88%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-item">
+                                    <div class="insight-icon">
+                                        <i class="fas fa-calendar"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h4>Weekend Patterns</h4>
+                                        <p>Weekend routines start 2 hours later and you use 30% more entertainment devices.</p>
+                                        <div class="confidence-level">
+                                            <span>Confidence: 78%</span>
+                                            <div class="confidence-bar">
+                                                <div class="confidence-fill" style="width: 78%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Usage Patterns -->
+                        <div class="usage-patterns glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-chart-bar"></i> Usage Patterns</h3>
+                                <select class="pattern-selector">
+                                    <option>This Week</option>
+                                    <option>Last Week</option>
+                                    <option>This Month</option>
+                                </select>
+                            </div>
+                            
+                            <div class="pattern-charts">
+                                <div class="chart-section">
+                                    <h4>Device Usage by Hour</h4>
+                                    <canvas id="hourlyUsageChart"></canvas>
+                                </div>
+                                
+                                <div class="pattern-summary">
+                                    <div class="pattern-stat">
+                                        <h4>Peak Usage</h4>
+                                        <div class="stat-value">8:00 PM</div>
+                                        <div class="stat-description">Highest device activity</div>
+                                    </div>
+                                    
+                                    <div class="pattern-stat">
+                                        <h4>Most Used Room</h4>
+                                        <div class="stat-value">Living Room</div>
+                                        <div class="stat-description">45% of daily activity</div>
+                                    </div>
+                                    
+                                    <div class="pattern-stat">
+                                        <h4>Energy Peak</h4>
+                                        <div class="stat-value">7:30 PM</div>
+                                        <div class="stat-description">Highest consumption time</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Optimization Suggestions -->
+                        <div class="optimization-suggestions glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-lightbulb"></i> Optimization Suggestions</h3>
+                                <div class="potential-savings">
+                                    <span class="savings-amount">₹850</span>
+                                    <span class="savings-label">Potential Monthly Savings</span>
+                                </div>
+                            </div>
+                            
+                            <div class="suggestion-list">
+                                <div class="suggestion-item high-impact">
+                                    <div class="suggestion-header">
+                                        <div class="suggestion-icon">
+                                            <i class="fas fa-bolt"></i>
+                                        </div>
+                                        <div class="suggestion-title">
+                                            <h4>Smart Scheduling</h4>
+                                            <span class="impact-badge high">High Impact</span>
+                                        </div>
+                                        <div class="potential-saving">₹450/month</div>
+                                    </div>
+                                    <div class="suggestion-content">
+                                        <p>Automatically turn off entertainment devices when not in use based on your patterns. Estimated 25% reduction in standby power consumption.</p>
+                                        <div class="suggestion-actions">
+                                            <button class="btn-sm btn-primary">Enable Now</button>
+                                            <button class="btn-sm btn-outline">Learn More</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="suggestion-item medium-impact">
+                                    <div class="suggestion-header">
+                                        <div class="suggestion-icon">
+                                            <i class="fas fa-thermometer-half"></i>
+                                        </div>
+                                        <div class="suggestion-title">
+                                            <h4>Temperature Optimization</h4>
+                                            <span class="impact-badge medium">Medium Impact</span>
+                                        </div>
+                                        <div class="potential-saving">₹280/month</div>
+                                    </div>
+                                    <div class="suggestion-content">
+                                        <p>Adjust temperature by 1°C during sleep hours. Maintain comfort while reducing HVAC energy consumption by 15%.</p>
+                                        <div class="suggestion-actions">
+                                            <button class="btn-sm btn-primary">Configure</button>
+                                            <button class="btn-sm btn-outline">Schedule</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="suggestion-item low-impact">
+                                    <div class="suggestion-header">
+                                        <div class="suggestion-icon">
+                                            <i class="fas fa-lightbulb"></i>
+                                        </div>
+                                        <div class="suggestion-title">
+                                            <h4>Lighting Zones</h4>
+                                            <span class="impact-badge low">Low Impact</span>
+                                        </div>
+                                        <div class="potential-saving">₹120/month</div>
+                                    </div>
+                                    <div class="suggestion-content">
+                                        <p>Create lighting zones that automatically adjust based on occupancy patterns. Reduce unnecessary illumination by 8%.</p>
+                                        <div class="suggestion-actions">
+                                            <button class="btn-sm btn-primary">Set Up</button>
+                                            <button class="btn-sm btn-outline">Preview</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Predictive Analytics -->
+                        <div class="predictive-analytics glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-crystal-ball"></i> Predictive Analytics</h3>
+                                <div class="prediction-accuracy">
+                                    <span>Accuracy: 87%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="predictions">
+                                <div class="prediction-category">
+                                    <h4><i class="fas fa-bolt"></i> Energy Forecasts</h4>
+                                    <div class="prediction-list">
+                                        <div class="prediction-item">
+                                            <span class="prediction-label">Next Month Usage</span>
+                                            <span class="prediction-value">285 kWh</span>
+                                            <span class="prediction-trend up">+8%</span>
+                                        </div>
+                                        <div class="prediction-item">
+                                            <span class="prediction-label">Peak Usage Day</span>
+                                            <span class="prediction-value">Friday</span>
+                                            <span class="prediction-confidence">92%</span>
+                                        </div>
+                                        <div class="prediction-item">
+                                            <span class="prediction-label">Cost Forecast</span>
+                                            <span class="prediction-value">₹4,850</span>
+                                            <span class="prediction-trend up">+14%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="prediction-category">
+                                    <h4><i class="fas fa-tools"></i> Maintenance Needs</h4>
+                                    <div class="prediction-list">
+                                        <div class="prediction-item">
+                                            <span class="prediction-label">AC Filter Replacement</span>
+                                            <span class="prediction-value">18 days</span>
+                                            <span class="prediction-priority high">High</span>
+                                        </div>
+                                        <div class="prediction-item">
+                                            <span class="prediction-label">Camera Battery Check</span>
+                                            <span class="prediction-value">45 days</span>
+                                            <span class="prediction-priority medium">Medium</span>
+                                        </div>
+                                        <div class="prediction-item">
+                                            <span class="prediction-label">Smart Lock Calibration</span>
+                                            <span class="prediction-value">3 months</span>
+                                            <span class="prediction-priority low">Low</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Metrics -->
+                        <div class="performance-metrics glass-card">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-tachometer-alt"></i> System Performance</h3>
+                                <div class="overall-health">
+                                    <span class="health-score">94%</span>
+                                    <span class="health-label">System Health</span>
+                                </div>
+                            </div>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-stopwatch"></i>
+                                    </div>
+                                    <div class="metric-info">
+                                        <h4>Response Time</h4>
+                                        <div class="metric-value">1.2s</div>
+                                        <div class="metric-status excellent">Excellent</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric-card">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-wifi"></i>
+                                    </div>
+                                    <div class="metric-info">
+                                        <h4>Network Stability</h4>
+                                        <div class="metric-value">98.5%</div>
+                                        <div class="metric-status excellent">Excellent</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric-card">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-microchip"></i>
+                                    </div>
+                                    <div class="metric-info">
+                                        <h4>Device Reliability</h4>
+                                        <div class="metric-value">96.8%</div>
+                                        <div class="metric-status good">Good</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric-card">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-database"></i>
+                                    </div>
+                                    <div class="metric-info">
+                                        <h4>Data Accuracy</h4>
+                                        <div class="metric-value">99.1%</div>
+                                        <div class="metric-status excellent">Excellent</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="performance-chart">
+                                <h4>System Performance Over Time</h4>
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="nav-brand">
+                        <div class="brand-logo">
+                            <div class="logo-circle">
+                                <i class="fas fa-home"></i>
+                            </div>
+                        </div>
+                        <span style="color: white;">HOMI</span>
+                    </div>
+                    <p class="footer-tagline">Smart Home Intelligence - Making homes smarter, lives better.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-title">Dashboard</h4>
+                        <ul class="footer-list">
+                            <li><a href="#overview" class="footer-link">Overview</a></li>
+                            <li><a href="#rooms" class="footer-link">Room Monitor</a></li>
+                            <li><a href="#energy" class="footer-link">Energy Management</a></li>
+                            <li><a href="#security" class="footer-link">Security Panel</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-title">Features</h4>
+                        <ul class="footer-list">
+                            <li><a href="#voice" class="footer-link">Voice Control</a></li>
+                            <li><a href="#environment" class="footer-link">Environment</a></li>
+                            <li><a href="#analytics" class="footer-link">Analytics</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 HOMI Dashboard. All rights reserved.</p>
+                </div>
+                <div class="footer-version">
+                    <span>Version 2.1.0</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
